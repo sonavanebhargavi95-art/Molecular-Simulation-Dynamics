@@ -1,0 +1,25 @@
+mx_mpi editconf -f ../protein-md.gro -o md.pdb
+
+
+Also, once you enter the Analysis folder, most files such as md.tpr, md.trr, md.xtc, and md.edr are usually one level above, so use ../.
+
+gmx_mpi trjconv -s ../md.tpr -f ../md.xtc -o md_noPBC.xtc -pbc mol -ur compact
+
+When asked for group, select: System (0)
+
+If your production trajectory is md.trr instead of md.xtc, then use: gmx_mpi trjconv -s ../md.tpr -f ../md.trr -o md_noPBC.xtc -pbc mol -ur compact
+
+For protein–ligand complex: gmx_mpi trjconv -s ../md.tpr -f md_noPBC.xtc -o md_center.xtc -center -pbc mol -ur compact
+
+When asked: Select group for centering: Protein or Protein_LIG
+Select group for output: System
+
+For protein-only analysis, choose Protein for centering. For protein–ligand binding study, it is better to create one group containing Protein + Ligand and use that as the centered group.
+
+Remove rotation and translation for RMSD/PCA:  gmx_mpi trjconv -s ../md.tpr -f md_center.xtc -o md_fit.xtc -fit rot+trans
+
+Select: Backbone
+Backbone
+
+or for full protein: Protein
+Protein
